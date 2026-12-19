@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tic Tac Toe Advanced</title>
+<meta name="claude:search" content="Spielanleitung für Tic Tac Toe Advanced, eine Variante von Drei gewinnt mit glockenförmigen Hütchen in drei Größen, bei der größere Hütchen kleinere überstülpen dürfen. Die Seite zeigt ganz oben ein kurzes 3D-Erklärvideo mit Sprecher und erklärt danach Material, Spielzug, Überstülpen, Gewinnen und eine Profi-Variante mit Brettbildern. Schlicht in Schwarz und Weiß gestaltet wie ein gedrucktes Regelheft.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: ein Regelheft aus der Spielschachtel, ruhig, exakt, schwarz auf weiß
+   IDEA das gedruckte Regelblatt zum 3D-gedruckten Spiel: weißes Brett mit vertieften Feldern, Glocken-Hütchen
+   PICTURE das Erklärvideo im Hochformat, daneben Titel und Steckbrief; unten Brettbilder von oben
+   COLOUR nur Schwarz, Weiß und Steingrau; dunkle und helle Hütchen statt Spielerfarben
+   TYPE Archivo breit und schwarz für Titel, Archivo normal für Text
+   LAYOUT graues Band mit Titel links und Video rechts; darunter Schritte, Regeltabelle, schwarzes Profi-Band */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#151515,#f0efeb);--soft:light-dark(#5e5e5b,#a5a49f);--line:light-dark(#e2e1dd,#2d2d2b);--panel:light-dark(#f4f3f0,#1e1e1d);--band:light-dark(#e9e9e7,#1b1b1a);--dark:#151515;--tray:#ecebe8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;font-variation-settings:"wdth" 100;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-variation-settings:"wdth" 118;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(42px,6.4vw,78px);font-weight:900}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:850;margin-bottom:.5em}
+h3{font-size:20px;font-weight:800;margin-bottom:.35em}
+p{margin:0 0 .8em;max-width:62ch}
+.hero{background:var(--band)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:32px 64px;align-items:center}
+.lead{font-size:clamp(18px,2vw,22px);max-width:30ch;margin:18px 0 28px}
+.spec{display:grid;grid-template-columns:auto auto;justify-content:start;gap:6px 28px;font-size:16px;border-top:3px solid var(--ink);padding-top:12px;margin:0 0 28px}
+.spec dt{font-weight:700}.spec dd{margin:0;white-space:nowrap}
+.jump{display:flex;flex-wrap:wrap;gap:10px}
+.jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700}
+.jump a:first-child{background:var(--ink);color:var(--bg)}
+.jump a:focus-visible{outline:3px solid var(--soft);outline-offset:3px}
+.vid{margin:0}
+.vid video{display:block;width:100%;aspect-ratio:9/16;max-height:78vh;object-fit:contain;background:#e9e9e7;border-radius:22px;border:3px solid var(--ink)}
+.vid figcaption{font-size:15px;color:var(--soft);margin-top:10px}
+.mat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px 56px;align-items:center}
+.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:var(--tray);color:var(--dark);border-radius:18px;padding:22px 14px 14px}
+.kit figure{margin:0;text-align:center;font-size:15px}
+.kit svg{width:100%;height:auto;display:block}
+.kit b{display:block;font-size:17px}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.step{background:var(--panel);border-radius:18px;padding:22px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:start}
+.step .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;font-size:16px;margin-bottom:10px}
+.step.wide{grid-column:1/-1;grid-template-columns:auto minmax(0,1fr)}
+.pair{display:flex;align-items:center;gap:10px}
+.pair svg{width:150px;height:150px}
+.arr{font-size:30px;font-weight:800}
+.mini{width:150px;height:150px;display:block}
+.rule{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;align-items:start}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{padding:12px 10px;text-align:center;border-bottom:2px solid var(--line)}
+thead th{border-bottom:3px solid var(--ink);font-weight:800}
+tbody th{text-align:left;font-weight:700;white-space:nowrap}
+.y{font-weight:900;font-size:22px}
+.no{color:var(--soft);font-size:22px}
+.cone{display:inline-block;vertical-align:-4px;margin-right:8px}
+.faq{display:grid;gap:18px}
+.faq div{border-left:4px solid var(--ink);padding-left:16px}
+.faq b{display:block;margin-bottom:2px}
+.pro{background:var(--dark);color:#f0efeb}
+.pro .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.pro .warn{background:#f0efeb;color:var(--dark);border-radius:16px;padding:18px 20px;margin-top:28px}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.tips div{border-top:3px solid var(--ink);padding-top:14px}
+.short{background:var(--band)}
+.short ol{margin:0;padding-left:1.2em;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 48px;font-size:18px}
+.short li{padding-left:4px}
+.foot{font-size:15px;color:var(--soft)}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}.pro .cols,.tips{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.top,.mat,.rule{grid-template-columns:minmax(0,1fr)}.short ol{grid-template-columns:minmax(0,1fr)}.vid{max-width:420px}}
+@media(max-width:520px){.step,.step.wide{grid-template-columns:minmax(0,1fr)}.pair svg{width:120px;height:120px}th,td{padding:10px 4px;font-size:15px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="bell" viewBox="0 28 100 100" overflow="visible"><ellipse cx="50" cy="125" rx="46" ry="4" fill="#000" opacity=".12"/><path d="M6 124 Q6 116 13 115 L15 62 C15 22 85 22 85 62 L87 115 Q94 116 94 124 Z"/><path d="M13 115 H87" stroke="#000" stroke-opacity=".25" stroke-width="2.5" fill="none"/><path d="M26 108 L27 64 C27 46 34 38 42 35" stroke="#fff" stroke-opacity=".22" stroke-width="6" stroke-linecap="round" fill="none"/></symbol>
+</defs></svg>
+
+<header class="band hero">
+ <div class="wrap top">
+  <div>
+   <h1>Tic Tac Toe Advanced</h1>
+   <p class="lead">Drei in einer Reihe, wie immer. Nur dass ein großes Hütchen ein kleineres einfach überstülpen darf.</p>
+   <dl class="spec">
+    <dt>Spieler</dt><dd>2</dd>
+    <dt>Alter</dt><dd>ab 6 Jahren</dd>
+    <dt>Dauer</dt><dd>5 bis 10 Minuten</dd>
+    <dt>Material</dt><dd>1 Brett, 18 Hütchen, 1 Ständer</dd>
+   </dl>
+   <nav class="jump"><a href="#regeln">Zu den Regeln</a><a href="#profi">Profi-Variante</a></nav>
+  </div>
+  <figure class="vid" id="video">
+   <video src="anleitung-video.mp4" poster="poster.jpg" controls playsinline preload="metadata" aria-label="Erklärvideo zu Tic Tac Toe Advanced in 3D, mit Sprecher, eine Minute"></video>
+   <figcaption>Das ganze Spiel in 3D, in einer Minute erklärt. Ton an!</figcaption>
+  </figure>
+ </div>
+</header>
+
+<section class="band" id="regeln">
+ <div class="wrap mat">
+  <div>
+   <h2>Jeder hat neun Hütchen: je drei kleine, mittlere und große</h2>
+   <p>Ihr spielt auf dem Brett mit 3 × 3 Feldern. Einer spielt die dunklen Hütchen, einer die hellen. Zu Beginn nimmt jeder seine neun Hütchen aus dem Ständer und stellt sie als Vorrat vor sich hin. Nach dem Spiel kommen alle wieder in den Ständer.</p>
+   <p>Die Größe ist alles: Ein Hütchen passt nur über ein <b>kleineres</b>. Gleich große Hütchen passen nicht übereinander.</p>
+  </div>
+  <div class="kit" id="kit"></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>Ein Zug heißt: ein Hütchen setzen</h2>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap rule">
+  <div>
+   <h2>Größer schlägt kleiner, egal welche Farbe</h2>
+   <p>Du darfst über fremde <b>und</b> eigene Hütchen stülpen. Es zählt immer nur das Hütchen, das oben sichtbar ist.</p>
+   <div class="scroll">
+    <table>
+     <thead><tr><th style="text-align:left">Du stülpst mit …</th><th>über Klein</th><th>über Mittel</th><th>über Groß</th></tr></thead>
+     <tbody id="mx"></tbody>
+    </table>
+   </div>
+  </div>
+  <div class="faq">
+   <h3>Häufige Fragen am Tisch</h3>
+   <div><b>Darf ich nachschauen, was unter einem Hütchen steckt?</b>Nein. Was zugedeckt ist, bleibt zugedeckt. Merkt es euch einfach.</div>
+   <div><b>Darf ich ein Hütchen auf dem Brett wieder wegnehmen?</b>Im Grundspiel nicht. Gesetzt ist gesetzt. Das Versetzen gibt es nur in der Profi-Variante.</div>
+   <div><b>Ich kann nichts mehr setzen. Was jetzt?</b>Wenn keines deiner übrigen Hütchen auf ein Feld passt, setzt du einmal aus. Kann keiner mehr setzen, endet das Spiel unentschieden.</div>
+   <div><b>Wer fängt an?</b>Wer zuletzt verloren hat. Beim ersten Spiel beginnt Dunkel.</div>
+  </div>
+ </div>
+</section>
+
+<section class="band pro" id="profi">
+ <div class="wrap">
+  <h2>Profi-Variante: Hütchen dürfen wandern</h2>
+  <p>Wenn ihr das Grundspiel draufhabt, wird es hiermit richtig gemein.</p>
+  <div class="cols">
+   <div><h3>Setzen oder versetzen</h3>Statt ein neues Hütchen aus dem Vorrat zu nehmen, darfst du eines deiner <b>sichtbaren</b> Hütchen vom Brett hochheben und woanders hinstellen: auf ein leeres Feld oder über ein kleineres Hütchen.</div>
+   <div><h3>Angefasst ist angefasst</h3>Hast du ein Hütchen auf dem Brett berührt, musst du genau dieses Hütchen ziehen. Du darfst es nicht auf dasselbe Feld zurückstellen.</div>
+   <div><h3>Was drunter war, kommt raus</h3>Hebst du ein Hütchen an, wird das darunterliegende wieder sichtbar und zählt sofort mit. Genau hier lauern die Fallen.</div>
+  </div>
+  <div class="warn"><b>Vorsicht beim Anheben:</b> Taucht darunter ein Hütchen des Gegners auf, das ihm eine Dreierreihe schenkt, hat er gewonnen. Es sei denn, du stellst dein angehobenes Hütchen im selben Zug in genau diese Reihe und unterbrichst sie.</div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Drei Kniffe, die das Spiel drehen</h2>
+  <div class="tips">
+   <div><h3>Große Hütchen sind Joker</h3>Ein großes Hütchen kann nie mehr zugedeckt werden, und du hast nur drei davon. Heb sie dir für die Momente auf, in denen du eine Reihe unbedingt blockieren oder schließen musst.</div>
+   <div><h3>Zähl beim Gegner mit</h3>Hat dein Gegenüber alle drei großen Hütchen gesetzt, sind deine mittleren auf dem Brett sicher. Sind auch seine mittleren weg, kann er dir gar nichts mehr zudecken.</div>
+   <div><h3>Die Mitte lohnt sich doppelt</h3>Durch die Mitte laufen vier Reihen. Wer sie mit einem großen Hütchen besetzt, hält sie bis zum Schluss.</div>
+  </div>
+ </div>
+</section>
+
+<section class="band short">
+ <div class="wrap">
+  <h2>Kurz gesagt</h2>
+  <ol>
+   <li>Jeder nimmt seine neun Hütchen aus dem Ständer.</li>
+   <li>Abwechselnd setzt jeder ein Hütchen aus seinem Vorrat.</li>
+   <li>Auf ein leeres Feld oder über ein kleineres Hütchen.</li>
+   <li>Farbe egal, eigene Hütchen dürfen auch zugedeckt werden.</li>
+   <li>Nur das oberste Hütchen zählt.</li>
+   <li>Drei sichtbare Hütchen deiner Farbe in einer Reihe gewinnen.</li>
+   <li>Passt keins deiner Hütchen mehr, setzt du aus. Kann keiner mehr setzen: unentschieden.</li>
+  </ol>
+ </div>
+</section>
+
+<footer class="band foot"><div class="wrap">Tic Tac Toe Advanced · Spielanleitung. Die Bilder zeigen dunkle und helle Hütchen; welche zwei Farben ihr druckt, ist egal.</div></footer>
+
+<script>
+{
+const D='#171717';
+// Hütchen von der Seite: Sockelmitte x, Sockel y, Breite w, dunkel oder hell
+const bell=(x,y,w,dark)=>`<use href="#bell" x="${x-w/2}" y="${y-w*.96}" width="${w}" height="${w}" ${dark?`fill="${D}"`:`fill="#fff" stroke="${D}" stroke-width="3.5"`}/>`;
+// Hütchen von oben, mit den Druckringen
+const top=(x,y,sz,dark,hl)=>{const r=[12,18,25][sz],ring=dark?'#444':'#c4c4c0';
+ return (hl?`<circle cx="${x}" cy="${y}" r="${r+6}" fill="none" stroke="${D}" stroke-width="2.5" stroke-dasharray="4 4"/>`:'')+
+ `<circle cx="${x+1.5}" cy="${y+2}" r="${r}" fill="#000" opacity=".14"/><circle cx="${x}" cy="${y}" r="${dark?r:r-1}" fill="${dark?D:'#fff'}" ${dark?'':`stroke="${D}" stroke-width="2.2"`}/><circle cx="${x}" cy="${y}" r="${r*.62}" fill="none" stroke="${ring}" stroke-width="1.4"/><circle cx="${x}" cy="${y}" r="${r*.3}" fill="none" stroke="${ring}" stroke-width="1.4"/>`};
+// Brett von oben: b hat 9 Einträge wie 'd2' (dunkel, groß) oder 'l0*' (hell, klein, gerade gesetzt); win = [von, bis]
+const mini=(b,win,label)=>{
+ let s=`<svg class="mini" viewBox="0 0 180 186" role="img" aria-label="${label}"><rect y="5" width="180" height="180" rx="12" fill="#cfcfcb"/><rect width="180" height="180" rx="12" fill="#fff"/>`;
+ for(let i=0;i<9;i++){const x=7+56*(i%3),y=7+56*Math.floor(i/3);s+=`<rect x="${x}" y="${y}" width="54" height="54" rx="5" fill="#f3f3f1" stroke="#d4d4d0" stroke-width="1.5"/><path d="M${x+3} ${y+51}V${y+6}q0-3 3-3H${x+51}" fill="none" stroke="#c2c2bd" stroke-width="2.5" stroke-linecap="round"/>`}
+ const c=i=>[34+56*(i%3),34+56*Math.floor(i/3)];
+ b.forEach((v,i)=>{if(v){const [x,y]=c(i);s+=top(x,y,+v[1],v[0]==='d',v[2]==='*')}});
+ if(win){const [a,z]=win.map(c);s+=`<path d="M${a[0]} ${a[1]}L${z[0]} ${z[1]}" stroke="${D}" stroke-width="10" stroke-linecap="round"/><path d="M${a[0]} ${a[1]}L${z[0]} ${z[1]}" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`}
+ return s+'</svg>';
+};
+
+const names=['Klein','Mittel','Groß'],W=[46,66,92];
+document.getElementById('kit').innerHTML=names.map((n,sz)=>`<figure><svg viewBox="0 0 170 120" aria-hidden="true">${bell(56,108,W[sz],1)}${bell(118,108,W[sz],0)}</svg><figcaption><b>${n}</b>3 pro Spieler</figcaption></figure>`).join('');
+
+const E='';
+const steps=[
+ {h:'Aufbauen',t:'Das Brett ist leer. Jeder nimmt seine neun Hütchen aus dem Ständer und stellt sie sichtbar vor sich hin, damit beide sehen, was noch übrig ist. Dunkel beginnt.',b:[mini([E,E,E,E,E,E,E,E,E],0,'Leeres Brett')]},
+ {h:'Setzen',t:'Wer dran ist, nimmt ein beliebiges Hütchen aus seinem Vorrat und stellt es auf ein leeres Feld. Dann ist der andere dran.',b:[mini(['d1',E,E,E,'l2',E,E,E,'d0*'],0,'Dunkel setzt ein kleines Hütchen in die Ecke')]},
+ {h:'Überstülpen',t:'Statt auf ein leeres Feld darfst du dein Hütchen auch über ein kleineres stülpen, das schon auf dem Brett steht. Das kleine verschwindet darunter und zählt nicht mehr, bis es vielleicht wieder freigelegt wird. Hier deckt Hell das mittlere dunkle Hütchen in der Ecke mit einem großen zu und blockiert so die dunkle Reihe.',wide:1,b:[mini(['d1','d0',E,E,'l0',E,E,E,E],0,'Vorher: Dunkel hat zwei in der oberen Reihe'),'<span class="arr" aria-hidden="true">→</span>',mini(['l2*','d0',E,E,'l0',E,E,E,E],0,'Nachher: Hell hat das dunkle Hütchen in der Ecke überstülpt')]},
+ {h:'Gewinnen',t:'Sobald drei sichtbare Hütchen deiner Farbe eine Reihe bilden, waagrecht, senkrecht oder schräg, hast du gewonnen. Welche Größe sie haben, ist egal.',b:[mini(['d2','l0',E,'l1','d0','l2',E,E,'d1'],[0,8],'Dunkel gewinnt mit der Diagonale')]},
+ {h:'Unentschieden',t:'Passt keines deiner übrigen Hütchen mehr auf ein Feld, setzt du einmal aus. Kann keiner mehr setzen, endet das Spiel unentschieden. Das passiert zum Beispiel, wenn alle großen Hütchen gesetzt sind und oben nur noch große und mittlere stehen.',b:[mini(['d2','l2','d1','d2','l1','l2','l2','d1','d2'],0,'Alle großen gesetzt, oben nur Groß und Mittel: keiner kann mehr setzen')]},
+];
+document.getElementById('steps').innerHTML=steps.map((s,i)=>`<article class="step${s.wide?' wide':''}"><div class="pair">${s.b.join('')}</div><div><span class="n">${i+1}</span><h3>${s.h}</h3><p>${s.t}</p></div></article>`).join('');
+
+const ic=sz=>{const w=[16,21,28][sz];return `<svg class="cone" width="${w}" height="${w}" viewBox="0 0 ${w} ${w}" aria-hidden="true"><use href="#bell" width="${w}" height="${w}" fill="currentColor"/></svg>`};
+document.getElementById('mx').innerHTML=names.map((n,a)=>`<tr><th>${ic(a)}${n}</th>${[0,1,2].map(u=>a>u?'<td><span class="y" aria-label="ja">✓</span></td>':'<td><span class="no" aria-label="nein">–</span></td>').join('')}</tr>`).join('');
+}
+</script>
+</body>
+</html>
